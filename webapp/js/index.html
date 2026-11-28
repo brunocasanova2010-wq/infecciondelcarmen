@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infección: Escape del Carmen — 12 lugares</title>
+  <link rel="stylesheet" href="css/prototipo.css">
+</head>
+<body>
+  <div id="juego">
+
+    <!-- ============ INICIO ============ -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <h1>Infeccion:<br>Escape del Carmen</h1>
+      <p class="sub">Doce lugares, un colegio y una sola salida. Cada decisión
+        cambia la Salud, la Moral y los Recursos del grupo, y el lugar donde
+        termines decide el final.</p>
+      <div id="caja-usuario">
+        <p id="saludo" class="saludo">¡Hola, invitado!</p>
+        <div id="form-sesion">
+          <input id="usuario-nombre" type="text" maxlength="14" placeholder="Usuario" autocomplete="username">
+          <input id="usuario-clave" type="password" placeholder="Clave" autocomplete="current-password">
+          <div class="acciones-usuario">
+            <button id="btn-entrar" class="btn-chico">Iniciar sesión</button>
+            <button id="btn-registrar" class="btn-chico">Crear cuenta</button>
+          </div>
+          <p id="mensaje-usuario" class="mensaje-usuario"></p>
+        </div>
+        <div id="progreso" class="progreso"></div>
+        <button id="btn-salir" class="btn-chico oculto">Cerrar sesión</button>
+      </div>
+      <button id="btn-empezar" class="btn-primario" disabled>Comenzar la partida</button>
+      <p id="pista-login" class="nota">Creá una cuenta o iniciá sesión para jugar y guardar tu progreso.</p>
+      <p class="nota">Desde el aula salen cuatro caminos distintos. Doce lugares, cuatro decisiones por lugar, tres finales.</p>
+    </section>
+
+    <!-- ============ JUEGO ============ -->
+    <section id="pantalla-juego" class="pantalla">
+      <span id="capa-fondo-nota">Lugar actual</span>
+      <span id="etiqueta-etapa">Etapa</span>
+
+      <div id="iconos-hud"><img id="icono-llave" class="icono" src="assets/objetos/Objeto_Llave.svg" alt="Llaves de la camioneta" hidden><img id="icono-perro" class="icono" src="assets/personajes/Personaje_Rocco.svg" alt="Rocco acompaña al grupo" hidden></div>
+      <div id="hud">
+        <div class="titulo-hud">ESTADO DEL GRUPO</div>
+        <div class="fila"><span>Salud</span><span id="valor-salud">100%</span></div>
+        <div class="barra"><span id="barra-salud" style="width:100%"></span></div>
+        <div class="fila"><span>Moral</span><span id="valor-moral">50</span></div>
+        <div class="barra"><span id="barra-moral" style="width:50%"></span></div>
+        <div class="fila"><span>Recursos</span><span id="valor-recursos">1 / 5</span></div>
+        <div class="fila"><span>Llaves camioneta</span><span id="valor-llaves">No</span></div>
+        <div class="fila"><span>Rocco</span><span id="valor-perro">No</span></div>
+      </div>
+
+      <div id="aviso" class="oculto"></div>
+      <div id="ruta-recorrida" aria-label="Ruta recorrida"></div>
+      <img id="icono-escena" alt="Objeto de la escena" hidden>
+      <img id="animacion-escena" alt="Animación de Mateo adaptada del FLA del equipo" hidden>
+      <img id="retrato" src="" alt="personaje (SVG del .ai)">
+
+      <div id="panel-narrativo">
+        <p id="texto-escena"></p>
+        <div id="opciones"></div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL ============ -->
+    <section id="pantalla-final" class="pantalla">
+      <h2 id="titulo-final"></h2>
+      <p id="cuerpo-final"></p>
+      <p id="resumen-final"></p>
+      <button id="btn-reiniciar-final" class="btn-primario">Volver al inicio</button>
+    </section>
+
+    <!-- ============ GAME OVER ============ -->
+    <section id="pantalla-gameover" class="pantalla">
+      <h2 id="titulo-gameover"></h2>
+      <p id="cuerpo-gameover"></p>
+      <button id="btn-reiniciar-go" class="btn-primario">Reiniciar</button>
+    </section>
+
+  </div>
+
+  <!-- reglas.js va PRIMERO: es la fuente unica de reglas y estado inicial -->
+  <script src="js/reglas.js"></script>
+  <script src="js/usuarios.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/variables.js"></script>
+  <script src="js/finales.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>
