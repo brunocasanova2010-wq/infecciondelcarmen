@@ -1,0 +1,21 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const raiz=path.join(__dirname,'..'),js=path.join(raiz,'webapp/js');
+const c=vm.createContext({console});
+['reglas.js','datos.js','variables.js','finales.js'].forEach(n=>vm.runInContext(fs.readFileSync(path.join(js,n),'utf8'),c));
+let total=0;function check(nombre,codigo){assert(vm.runInContext(codigo,c),nombre);total++;console.log('[OK] '+nombre);}
+check('No llevarlo no equivale a muerte','reiniciarEstado();elegirCompania(false);!estado.perro && estado.perroDejado && !estado.perroMuerto');
+check('Sin Rocco el daño no se reduce','aplicarEfectos({salud:-10});estado.salud===90');
+check('No puede sacrificarse un perro que no vino','!opcionDisponible(ESCENAS.PATIO.opciones[0])');
+check('No puede usarse el atajo sin Rocco','!opcionDisponible(ESCENAS.OFICINA.opciones[1])');
+check('No puede perderse en la calle si no vino','!opcionDisponible(ESCENAS.CALLE.opciones[3])');
+check('El final explica dónde lo dejaron',"['A','B','C'].every(k=>textoFinal(k,estado).cuerpo.includes('aula cerrada'))");
+check('Al llevarlo está vivo','reiniciarEstado();elegirCompania(true);estado.perro && !estado.perroDejado');
+check('La pérdida posterior es elegible','opcionDisponible(ESCENAS.CALLE.opciones[3])');
+check('La calle registra pérdida sin afirmar muerte','aplicarEfectos(ESCENAS.CALLE.opciones[3].efectos,ESCENAS.CALLE.opciones[3].set);estado.perroPerdido && !estado.perro && !estado.perroMuerto');
+check('La pérdida descuenta 15 de moral','estado.moral===35');
+check('Todos los finales recuerdan la pérdida',"['A','B','C'].every(k=>textoFinal(k,estado).cuerpo.includes('No saben si está bien'))");
+check('Reiniciar limpia la pérdida y permite volver a decidir','reiniciarEstado();!estado.perroPerdido && !estado.perroDejado');
+assert(fs.existsSync(path.join(raiz,'assets/animacion/Intro_15s.mp4')));
+assert(fs.existsSync(path.join(raiz,'assets/fondos/Calle_animada.gif')));
+fs.writeFileSync(path.join(__dirname,'resultado_intro_y_compania.json'),JSON.stringify({aprobadas:total,fallidas:0},null,2));
+console.log(total+' pruebas aprobadas');
