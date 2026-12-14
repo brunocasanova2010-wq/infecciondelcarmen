@@ -1,0 +1,31 @@
+{
+  "total": 3338,
+  "finales": {
+    "A": 255,
+    "B": 917,
+    "C": 2166,
+    "GO": 0
+  },
+  "cortos": {
+    "A": [
+      "INICIO#con_rocco",
+      "N1#3",
+      "OFICINA#0",
+      "ESTACIONAMIENTO#0",
+      "CAMIONETA#0"
+    ],
+    "B": [
+      "INICIO#con_rocco",
+      "N1#3",
+      "OFICINA#0",
+      "ESTACIONAMIENTO#2",
+      "REFUGIO#0"
+    ],
+    "C": [
+      "INICIO#con_rocco",
+      "N1#3",
+      "OFICINA#2",
+      "CAMIONETA#0"
+    ]
+  }
+}
